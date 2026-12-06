@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-06",
+  "top_themes": [
+    {
+      "name": "Trading & order reliability",
+      "review_count": 436,
+      "share_percent": 8
+    },
+    {
+      "name": "App experience & features",
+      "review_count": 403,
+      "share_percent": 7
+    },
+    {
+      "name": "Deposits, withdrawals & money",
+      "review_count": 180,
+      "share_percent": 3
+    }
+  ],
+  "weekly_pulse": "## Weekly product pulse — 24 Nov 2026\n\n### Summary of top themes\nTrading & order reliability (436); App experience & features (403); Deposits, withdrawals & money (180).\n\n### Supporting user quotes\n“clean UI but they play a dirty trick to scam new users/investors by not showing DP charges while selling a…” — Google Play, Fees & charge clarity, review a8185ee1\n\n“glich issue during MCX market,, sl and tg on chart drag system is not applicable, customer support team not…” — Google Play, Trading & order reliability, review 04ff793b\n\n“inka sab badya hai sab simple or smooth hai par ye loog charges bhout lete hai or other jese Zerodha,sahi…” — Google Play, App experience & features, review 57a60429\n\n### Key observation\nTrading & order reliability mentions rose 9% in the latest 14 days versus the previous 14 days. 13 reviews call charges hidden, unclear, or unexpected, pointing to a gap in how users understand total costs around a trade.\n\n### Product action ideas\n1. Show an all-in estimated charge breakdown before users confirm an order, separating brokerage, statutory charges, and sell-side DP charges where applicable.\n2. Add a plain-language explanation and link to the current fee schedule beside order confirmation and transaction history.\n3. Review charge-related support contacts and the next review cycle to measure whether transparency changes reduce surprise and confusion.\n\n### Fee issue\nUnclear or unexpected brokerage and transaction charge breakdowns.",
+  "identified_fee_issue": "Unclear brokerage and transaction charge breakdowns",
+  "explanation_bullets": [
+    "A trade's total charges can include Groww brokerage and statutory or exchange charges; the applicable items depend on the product and transaction.",
+    "Groww's published pricing lists equity brokerage separately from statutory charges. Confirm the current applicable rate for the segment before placing an order.",
+    "The pricing schedule lists charges such as STT, stamp duty, exchange transaction charges, SEBI turnover charges, and GST; these are separate components, not all brokerage.",
+    "DP charges may apply to an equity delivery sell transaction. Check the current schedule for applicability and amount.",
+    "Use Groww's brokerage calculator for an estimate; review the contract note for the charges actually applied to an executed trade."
+  ],
+  "source_links": [
+    "https://groww.in/pricing",
+    "https://groww.in/calculators/brokerage-calculator/"
+  ]
+}

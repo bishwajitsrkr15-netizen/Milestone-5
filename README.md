@@ -74,11 +74,13 @@ Sources were checked on December 6, 2026. Fee schedules may change; verify the l
 
 ## Project outputs
 
-- **Weekly product pulse:** displayed in the app; use **Download .md** for a Markdown copy.
-- **Notes/Doc snippet:** visible after approval as a local simulated appended entry.
-- **Email draft:** visible after approval as a local simulated draft; it is not sent.
-- **Review CSV sample:** [`groww_reviews_sample.csv`](./groww_reviews_sample.csv).
-- **Source list:** listed above.
+- **Working prototype:** [Groww Product Pulse](https://growpulsereview.vercel.app/).
+- **Weekly product pulse:** [weekly_product_pulse.md](./weekly_product_pulse.md); the app also has a **Download .md** button.
+- **Notes/Doc snippet:** [notes_doc_entry.json](./notes_doc_entry.json), matching the requested append shape. This is a sample artifact, not a live external document entry.
+- **Email draft text:** [email_draft.txt](./email_draft.txt). This is unsent sample text; no live Gmail draft is created.
+- **Reviews CSV sample:** [groww_reviews_sample.csv](./groww_reviews_sample.csv).
+- **Source list (4 URLs):** [source_list.md](./source_list.md).
+- **Run instructions and approval location:** documented above in [Run locally](#run-locally) and [MCP connection status and approval gate](#mcp-connection-status-and-approval-gate).
 
 ## Deploy to Vercel
 
