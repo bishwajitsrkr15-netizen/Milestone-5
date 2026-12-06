@@ -217,16 +217,36 @@
               <div class="approval-copy">
                 <div class="approval-icon">✓</div>
                 <div>
-                  <h3>Review before taking action</h3>
-                  <p>Approving appends this pulse to Notes and creates an unsent email draft.</p>
+                  <h3>Review &amp; approve</h3>
+                  <p>Review both outputs, then confirm before the local demo records are created.</p>
                 </div>
               </div>
               <div class="approval-actions">
-                <button class="button button-quiet" id="reject-button" type="button">Reject</button>
-                <button class="button button-primary" id="approve-button" type="button">Approve &amp; create drafts <span>→</span></button>
+                <button class="button button-primary" id="review-actions-button" type="button">Review actions <span>→</span></button>
               </div>
               <div class="approval-disclaimer">
-                <span>ⓘ</span> Local prototype simulation — no connected MCP, Google Docs, or email account. Email is never sent.
+                <span>ⓘ</span> MCP is not connected. Approving runs a local simulation only; nothing is sent.
+              </div>
+            </article>
+            <article class="approval-review panel" id="approval-review" hidden aria-labelledby="approval-review-title">
+              <div class="approval-review-heading">
+                <div>
+                  <span class="fee-kicker">CONFIRM THE REQUESTED ACTIONS</span>
+                  <h3 id="approval-review-title">Approve both actions?</h3>
+                </div>
+                <span class="draft-label"><span></span> WAITING FOR APPROVAL</span>
+              </div>
+              <div class="action-preview">
+                <div><span class="preview-check">1</span><span><strong>Append a Notes entry</strong><small>date, top themes, weekly pulse, fee issue, explanation, and source links</small></span></div>
+                <div><span class="preview-check">2</span><span><strong>Create an email draft</strong><small>product pulse plus reusable fee explanation · never sent</small></span></div>
+              </div>
+              <label class="approval-consent">
+                <input id="approval-consent" type="checkbox" />
+                <span>I approve appending this entry to the local Notes simulation and creating a local email draft.</span>
+              </label>
+              <div class="approval-actions review-confirm-actions">
+                <button class="button button-quiet" id="reject-button" type="button">Reject</button>
+                <button class="button button-primary" id="approve-button" type="button" disabled>Approve and log</button>
               </div>
             </article>
             <div id="approval-result" class="result-grid" hidden></div>

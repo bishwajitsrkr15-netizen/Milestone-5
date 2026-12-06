@@ -233,6 +233,12 @@ function formatDate(timestamp) {
 
 function render(overview) {
   analysis = overview;
+  document.getElementById("approval-review").hidden = true;
+  document.getElementById("approval-result").hidden = true;
+  document.getElementById("approval-consent").checked = false;
+  document.getElementById("approve-button").disabled = true;
+  document.getElementById("approve-button").textContent = "Approve and log";
+  document.getElementById("review-actions-button").disabled = false;
   const count = overview.total;
   const top = overview.topThemes[0];
   const feeCount = overview.feeReviews.length;
@@ -517,17 +523,37 @@ document.getElementById("download-pulse").addEventListener("click", () => {
   downloadFile("groww-weekly-product-pulse.md", makePulse(analysis), "text/markdown;charset=utf-8");
 });
 document.getElementById("approve-button").addEventListener("click", () => {
+  if (!document.getElementById("approval-consent").checked) {
+    showAlert("Confirm the approval checkbox before creating the local demo records.");
+    return;
+  }
   try {
     const { record, emailDraft } = createApprovalRecord();
     renderApprovalResult(record, emailDraft);
-    toast("Approved. Notes entry and unsent email draft saved in this browser.");
+    document.getElementById("approval-review").hidden = true;
+    document.getElementById("review-actions-button").disabled = true;
+    toast("Approved. Local Notes entry and unsent email draft created; no MCP action was made.");
   } catch (error) {
     showAlert(`Approval could not be completed: ${error.message}`, "error");
   }
 });
 document.getElementById("reject-button").addEventListener("click", () => {
+  document.getElementById("approval-consent").checked = false;
+  document.getElementById("approve-button").disabled = true;
+  document.getElementById("approval-review").hidden = true;
   document.getElementById("approval-result").hidden = true;
   toast("Rejected. No document entry or email draft was created.");
+});
+document.getElementById("review-actions-button").addEventListener("click", () => {
+  if (!analysis) {
+    showAlert("Analyse the reviews before reviewing the requested actions.");
+    return;
+  }
+  document.getElementById("approval-review").hidden = false;
+  document.getElementById("approval-review").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+document.getElementById("approval-consent").addEventListener("change", (event) => {
+  document.getElementById("approve-button").disabled = !event.target.checked;
 });
 
 document.getElementById("last-checked").textContent = LAST_CHECKED;
