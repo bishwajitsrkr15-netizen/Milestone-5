@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#00b386" />
+    <meta
+      name="description"
+      content="Turn Groww customer reviews into a product pulse and verified fee clarification."
+    />
+    <title>Groww | Product Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Groww Product Pulse home">
+          <span class="brand-mark" aria-hidden="true">g</span>
+          <span class="brand-name">groww<span>pulse</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview">
+            <span class="nav-icon">◫</span> Overview
+          </a>
+          <a class="nav-link" href="#themes">
+            <span class="nav-icon">◉</span> Review intelligence
+          </a>
+          <a class="nav-link" href="#pulse">
+            <span class="nav-icon">▤</span> Product pulse
+          </a>
+          <a class="nav-link" href="#fee">
+            <span class="nav-icon">₹</span> Fee explainer
+          </a>
+          <a class="nav-link" href="#approval">
+            <span class="nav-icon">✓</span> Approval queue
+            <span class="nav-count">1</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="source-status">
+            <span class="status-dot"></span>
+            <div>
+              <strong>Data stays in this browser</strong>
+              <span>No review data is uploaded</span>
+            </div>
+          </div>
+          <div class="profile">
+            <div class="avatar">PT</div>
+            <div><strong>Product team</strong><span>Groww workspace</span></div>
+            <span class="more">•••</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="breadcrumbs">Workspace <span>/</span> Product pulse</div>
+          <div class="topbar-actions">
+            <span class="privacy-note"><span class="lock">◆</span> Private analysis</span>
+            <button class="button button-outline" id="upload-trigger" type="button">
+              <span aria-hidden="true">↑</span> Upload CSV
+            </button>
+            <input id="csv-input" type="file" accept=".csv,text/csv" hidden />
+            <button class="button button-primary" id="refresh-button" type="button">
+              <span aria-hidden="true">↻</span> Run analysis
+            </button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-heading" id="overview">
+            <div>
+              <div class="eyebrow"><span class="live-dot"></span> WEEKLY REVIEW</div>
+              <h1>Customer signals, made clear.</h1>
+              <p class="page-subtitle">
+                Review sentiment, spot friction, and give every team a useful next step.
+              </p>
+            </div>
+            <div class="date-pill"><span>◷</span><span id="date-range">Loading review window…</span></div>
+          </section>
+
+          <div id="alert" class="alert" role="status" hidden></div>
+
+          <section class="metrics-grid" aria-label="Review summary">
+            <article class="metric-card">
+              <div class="metric-top"><span>Reviews analysed</span><span class="metric-icon green">▤</span></div>
+              <div class="metric-value" id="metric-reviews">—</div>
+              <div class="metric-foot"><span class="metric-caption" id="metric-review-period">From your CSV</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Negative sentiment</span><span class="metric-icon rose">↘</span></div>
+              <div class="metric-value" id="metric-negative">—</div>
+              <div class="metric-foot"><span class="metric-caption">Reviews rated 1–2 stars</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Fee-related signals</span><span class="metric-icon amber">₹</span></div>
+              <div class="metric-value" id="metric-fees">—</div>
+              <div class="metric-foot"><span class="metric-caption" id="metric-fee-caption">Matched from review text</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Top theme</span><span class="metric-icon blue">◉</span></div>
+              <div class="metric-value metric-theme" id="metric-top-theme">—</div>
+              <div class="metric-foot"><span class="metric-caption" id="metric-theme-caption">Ranked by review mentions</span></div>
+            </article>
+          </section>
+
+          <section class="section-block" id="themes">
+            <div class="section-heading">
+              <div>
+                <h2>What customers are talking about</h2>
+                <p>Five themes or fewer, ranked by the reviews that mention them.</p>
+              </div>
+              <span class="section-tag"><span class="status-dot"></span> REVIEW INTELLIGENCE</span>
+            </div>
+            <div class="content-grid">
+              <article class="panel theme-panel">
+                <div class="panel-heading">
+                  <div><h3>Theme breakdown</h3><span class="subtle">Reviews mentioning each theme · overlaps possible</span></div>
+                  <span class="tiny-badge">TOP 5</span>
+                </div>
+                <div id="theme-list" class="theme-list"></div>
+              </article>
+              <article class="panel signal-panel">
+                <div class="signal-heading">
+                  <span class="signal-icon">✳</span>
+                  <span class="signal-label">THE SIGNAL</span>
+                </div>
+                <h3 id="signal-title">Looking for the pattern…</h3>
+                <p id="signal-copy" class="signal-copy">Review analysis will appear here.</p>
+                <div class="signal-evidence">
+                  <span class="evidence-dot"></span>
+                  <span id="signal-evidence-text">Grounded in customer reviews</span>
+                </div>
+                <a class="text-link" href="#fee">See fee insight <span>→</span></a>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block" id="quotes">
+            <div class="section-heading">
+              <div>
+                <h2>In their own words</h2>
+                <p>Verbatim review excerpts, with identifiers for traceability.</p>
+              </div>
+              <span class="section-tag muted-tag">CUSTOMER VOICE</span>
+            </div>
+            <div id="quote-list" class="quote-grid"></div>
+          </section>
+
+          <section class="section-block" id="pulse">
+            <div class="section-heading">
+              <div>
+                <h2>Weekly product pulse</h2>
+                <p>A concise internal update, ready for the product team.</p>
+              </div>
+              <button class="button button-outline button-small" id="download-pulse" type="button">
+                ↓ Download .md
+              </button>
+            </div>
+            <article class="panel pulse-panel">
+              <div class="pulse-meta">
+                <div class="pulse-title"><span class="pulse-icon">✳</span> GROWw / PRODUCT PULSE</div>
+                <span class="draft-label"><span></span> DRAFT</span>
+              </div>
+              <div id="pulse-content" class="pulse-content"></div>
+              <div class="word-count"><span id="pulse-word-count">0</span> / 250 words</div>
+            </article>
+          </section>
+
+          <section class="section-block" id="fee">
+            <div class="section-heading">
+              <div>
+                <h2>Customer clarification</h2>
+                <p>Fee explanation connected to the confusion found in reviews.</p>
+              </div>
+              <span class="verified-label"><span>✓</span> SOURCES CHECKED</span>
+            </div>
+            <article class="panel fee-panel">
+              <div class="fee-issue">
+                <div class="fee-icon">₹</div>
+                <div>
+                  <div class="fee-kicker">IDENTIFIED FEE ISSUE</div>
+                  <h3 id="fee-title">Unclear brokerage and transaction charge breakdowns</h3>
+                  <p id="fee-evidence">Customers ask for a clearer view of total charges around trades.</p>
+                </div>
+              </div>
+              <div class="fee-explainer">
+                <div class="explainer-heading">
+                  <div><h3>A clearer explanation</h3><span>Facts only · for reuse by Support</span></div>
+                  <span class="source-count">2 OFFICIAL SOURCES</span>
+                </div>
+                <ul id="fee-bullets" class="fee-bullets"></ul>
+                <div class="source-links" id="source-links"></div>
+                <div class="last-checked">Last checked: <strong id="last-checked"></strong></div>
+              </div>
+            </article>
+          </section>
+
+          <section class="section-block" id="approval">
+            <div class="section-heading">
+              <div>
+                <h2>Ready to share?</h2>
+                <p>Nothing is recorded or drafted until you approve both actions.</p>
+              </div>
+              <span class="section-tag approval-tag"><span class="approval-dot"></span> HUMAN APPROVAL REQUIRED</span>
+            </div>
+            <article class="approval-card">
+              <div class="approval-copy">
+                <div class="approval-icon">✓</div>
+                <div>
+                  <h3>Review before taking action</h3>
+                  <p>Approving appends this pulse to Notes and creates an unsent email draft.</p>
+                </div>
+              </div>
+              <div class="approval-actions">
+                <button class="button button-quiet" id="reject-button" type="button">Reject</button>
+                <button class="button button-primary" id="approve-button" type="button">Approve &amp; create drafts <span>→</span></button>
+              </div>
+              <div class="approval-disclaimer">
+                <span>ⓘ</span> Local prototype simulation — no connected MCP, Google Docs, or email account. Email is never sent.
+              </div>
+            </article>
+            <div id="approval-result" class="result-grid" hidden></div>
+          </section>
+
+          <footer class="footer">
+            <span>Groww Product Pulse <span class="footer-divider">·</span> Private by design</span>
+            <span>Rules-based analysis from the uploaded review CSV</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
